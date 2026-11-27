@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STUDIO EA is an independent digital studio creating websites, web applications, and mobile products.">
+  <title>STUDIO EA — Digital Experiences That Move You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Ubuntu:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================
+       1. CONFIGURATION & DESIGN TOKENS (from Figma)
+       ========================================================== */
+    :root {
+      --bg: #11131a;
+      --surface: #191b23;
+      --surface-raised: #1d1f27;
+      --card: #0c0e15;
+      --line: #434654;
+      --line-soft: rgba(67, 70, 84, 0.4);
+      --line-strong: rgba(67, 70, 84, 0.7);
+      --text: #e2e2ec;
+      --text-muted: #c3c6d7;
+      --text-subtle: #8d90a0;
+      --accent: #b4c5ff;
+      --accent-violet: #d0bcff;
+      --on-accent: #002a78;
+      --success: #a6e3c0;
+      --danger: #ffb4ab;
+
+      --font-display: 'Sora', system-ui, sans-serif;
+      --font-body: 'Ubuntu', system-ui, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, monospace;
+
+      --container: 1280px;
+      --gutter: 40px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    /* ==========================================================
+       2. BASE
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      background: var(--bg);
+      background-image: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(226, 226, 236, 0.035), transparent 70%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .mono { font-family: var(--font-mono); letter-spacing: 1px; font-size: 11px; text-transform: uppercase; }
+
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* Reusable type classes */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 16px;
+    }
+    .eyebrow--violet { color: var(--accent-violet); }
+    .h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 62px;
+      letter-spacing: -1.5px;
+      color: var(--text);
+    }
+    .h2--sm { font-size: 40px; line-height: 46px; letter-spacing: -1px; font-weight: 600; }
+    .h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 28px;
+      letter-spacing: -0.2px;
+      color: var(--text);
+    }
+    .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+    .body-copy { font-size: 16px; line-height: 25px; color: var(--text-muted); }
+    .small-copy { font-size: 14px; line-height: 21px; color: var(--text-muted); }
+
+    /* ==========================================================
+       3. BUTTONS & LINKS
+       ========================================================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: var(--radius-pill);
+      font-family: var(--font-display); font-weight: 500; font-size: 14px; letter-spacing: 0.2px;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+      transition: background-color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease), opacity .25s;
+      text-decoration: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn--primary { background: var(--accent); color: var(--on-accent); }
+    .btn--primary:hover:not(:disabled) { background: #c9d5ff; }
+    .btn--outline {
+      background: rgba(25, 27, 35, 0.5); color: var(--text); border-color: var(--line);
+      padding: 15px 25px;
+    }
+    .btn--outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn--ghost {
+      background: transparent; color: var(--text-muted); padding: 12px 20px; border-color: var(--line);
+    }
+    .btn--ghost:hover:not(:disabled) { color: var(--text); border-color: var(--text-subtle); }
+    .btn--nav { background: rgba(25, 27, 35, 0.6); color: var(--text); border-color: var(--line); padding: 11px 21px; }
+    .btn--nav:hover { border-color: var(--accent); color: var(--accent); }
+
+    .text-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--accent);
+    }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* ==========================================================
+       4. NAVIGATION (floating)
+       ========================================================== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background-color .3s var(--ease), border-color .3s var(--ease), backdrop-filter .3s;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.is-scrolled {
+      background: rgba(17, 19, 26, 0.82);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line-soft);
+    }
+    .nav__inner { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; border-radius: 12px; }
+    .brand__mark { width: 32px; height: 32px; flex-shrink: 0; }
+    .brand__name {
+      font-family: var(--font-display); font-weight: 600; font-size: 18px;
+      letter-spacing: -0.45px; color: var(--text); line-height: 24px;
+    }
+    .nav__links { display: flex; align-items: center; gap: 32px; }
+    .nav__link {
+      font-family: var(--font-display); font-weight: 500; font-size: 14px; letter-spacing: .2px;
+      color: var(--text-muted); transition: color .2s;
+    }
+    .nav__link:hover, .nav__link.is-active { color: var(--text); }
+    .nav__toggle {
+      display: none; width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(25, 27, 35, 0.6); border: 1px solid var(--line);
+      align-items: center; justify-content: center; cursor: pointer; color: var(--text);
+    }
+    .nav__toggle span {
+      display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px;
+      position: relative; transition: transform .25s var(--ease);
+    }
+    .nav__toggle span::before, .nav__toggle span::after {
+      content: ""; position: absolute; left: 0; width: 18px; height: 2px; background: currentColor;
+      border-radius: 2px; transition: transform .25s var(--ease);
+    }
+    .nav__toggle span::before { top: -6px; }
+    .nav__toggle span::after { top: 6px; }
+    .nav__toggle[aria-expanded="true"] span { background: transparent; }
+    .nav__toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+    .nav__toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+    .nav__mobile {
+      display: none; flex-direction: column; gap: 4px; padding: 12px var(--gutter) 24px;
+      background: rgba(17, 19, 26, 0.96); border-bottom: 1px solid var(--line-soft);
+    }
+    .nav__mobile.is-open { display: flex; }
+    .nav__mobile a { padding: 12px 0; font-family: var(--font-display); font-size: 16px; color: var(--text); border-bottom: 1px solid var(--line-soft); }
+
+    /* ==========================================================
+       5. HERO
+       ========================================================== */
+    .hero {
+      position: relative; min-height: 100vh; min-height: 100svh;
+      padding: 112px 0 40px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hero__grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 32px; row-gap: 32px; align-items: center; padding: 32px 0;
+    }
+    .hero__copy { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 32px; }
+    .hero__copy-inner { display: flex; flex-direction: column; gap: 20px; }
+    .hero__title {
+      font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 76px;
+      letter-spacing: -2.2px; color: var(--text);
+    }
+    .hero__title em { font-style: normal; color: var(--accent); }
+    .hero__lead { max-width: 576px; }
+    .hero__ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    .hero__visual { grid-column: 8 / span 5; justify-self: stretch; display: flex; justify-content: center; }
+    .sculpture {
+      position: relative; width: 100%; max-width: 448px; aspect-ratio: 1 / 1;
+      background: var(--card); border: 1px solid rgba(67, 70, 84, 0.5); border-radius: var(--radius-lg);
+      overflow: hidden; isolation: isolate;
+    }
+    .sculpture::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(circle at 50% 50%, rgba(79, 127, 255, 0.22), rgba(139, 92, 246, 0.14) 40%, transparent 72%);
+    }
+    .sculpture__orb {
+      position: absolute; left: 50%; top: 46%; width: 58%; aspect-ratio: 1; transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 28%, #ffffff 0%, #b7bfd3 14%, #4a5166 40%, #161a26 68%, #0c0e15 85%);
+      box-shadow: 0 0 80px rgba(139, 92, 246, 0.35), inset -18px -24px 40px rgba(0, 0, 0, .6);
+      animation: float 9s ease-in-out infinite;
+    }
+    .sculpture__fade {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(12, 14, 21, .7), rgba(12, 14, 21, 0) 50%);
+    }
+    .sculpture__overlay {
+      position: absolute; left: 16px; right: 16px; bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 13px; border-radius: var(--radius-md);
+      background: rgba(12, 14, 21, 0.7); border: 1px solid rgba(67, 70, 84, 0.4);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .sculpture__overlay .mono { font-size: 11px; line-height: 14px; }
+    .sculpture__overlay .mono:first-child { color: var(--muted-2, #c3c6d7); color: var(--text-muted); }
+    .sculpture__overlay .mono:last-child { color: var(--accent); }
+
+    .hero__bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      padding-top: 33px; border-top: 1px solid var(--line-soft);
+    }
+    .hero__bar-left { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+    .hero__bar-left .mono:first-child { color: var(--text); letter-spacing: .6px; font-size: 12px; }
+    .hero__bar-left .mono:last-child { color: var(--text-subtle); letter-spacing: .8px; font-size: 12px; }
+    .hero__scroll { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); }
+    .hero__scroll svg { animation: nudge 2.4s var(--ease) infinite; }
+
+    /* ==========================================================
+       6. SECTIONS (shared)
+       ========================================================== */
+    .section { padding: 112px 0; position: relative; }
+    .section__head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap;
+    }
+    .section__intro { display: flex; flex-direction: column; gap: 16px; max-width: 672px; }
+    .section__aside { max-width: 448px; }
+    .section__stack { display: flex; flex-direction: column; gap: 56px; }
+
+    /* ==========================================================
+       7. SERVICES
+       ========================================================== */
+    .services__grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 25px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card__header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; }
+    .card__icon { width: 24px; height: 24px; color: var(--accent); }
+    .card__visual {
+      height: 192px; border: 1px solid var(--line-soft); border-radius: var(--radius-md);
+      background: var(--card); overflow: hidden; position: relative;
+    }
+    .card__visual::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(12, 14, 21, .55), transparent 60%);
+    }
+    .visual--web {
+      background:
+        linear-gradient(135deg, rgba(180, 197, 255, .18), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 22px),
+        var(--card);
+    }
+    .visual--web .plane {
+      position: absolute; width: 58%; height: 52%; left: 22%; top: 24%; border-radius: 12px;
+      background: linear-gradient(150deg, rgba(226,226,236,.35), rgba(67,70,84,.25) 45%, rgba(12,14,21,.6));
+      border: 1px solid rgba(226,226,236,.18); transform: rotate(-6deg);
+      box-shadow: 0 20px 40px rgba(0,0,0,.45);
+    }
+    .visual--app {
+      background:
+        radial-gradient(circle at 70% 30%, rgba(208, 188, 255, .25), transparent 55%),
+        var(--card);
+    }
+    .visual--app .cube {
+      position: absolute; width: 56px; height: 56px; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #e2e2ec, #5a6075 60%, #1b1f2c);
+      border-radius: 10px; box-shadow: 0 0 40px rgba(139,92,246,.45);
+    }
+    .visual--app .cube-b {
+      position: absolute; width: 30px; height: 30px; left: 22%; top: 30%; border-radius: 8px;
+      background: linear-gradient(135deg, rgba(180,197,255,.85), rgba(139,92,246,.4));
+    }
+    .visual--mobile {
+      background: radial-gradient(circle at 50% 40%, rgba(180, 197, 255, .22), transparent 60%), var(--card);
+    }
+    .visual--mobile .monolith {
+      position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+      width: 84px; height: 164px; border-radius: 24px;
+      background: linear-gradient(160deg, #f1f2f8 0%, #6e7487 30%, #1a1e2b 70%, #3a4052 100%);
+      box-shadow: 0 16px 40px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.1);
+    }
+    .card__title { padding-top: 12px; }
+    .card__text { }
+    .tags {
+      list-style: none; margin: 0; padding: 21px 0 0; border-top: 1px solid rgba(67,70,84,.5);
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .tags li { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); line-height: 14px; }
+
+    /* ==========================================================
+       8. FEATURED WORK
+       ========================================================== */
+    .work { padding-bottom: 224px; }
+    .work__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .project {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color .3s var(--ease);
+    }
+    .project:hover { border-color: var(--text-subtle); }
+    .project__media {
+      height: 256px; background: var(--card); border-bottom: 1px solid rgba(67,70,84,.4);
+      position: relative; overflow: hidden;
+    }
+    .project__body { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .project__tag { color: var(--accent-violet); }
+    .project__footer { padding: 3px 28px 29px; }
+    .project__footer a { color: var(--accent); font-family: var(--font-display); font-weight: 500; font-size: 14px; }
+    .project__footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .media--ecom {
+      background:
+        radial-gradient(circle at 30% 40%, rgba(208,188,255,.22), transparent 50%),
+        linear-gradient(160deg, #1f2330, #0c0e15);
+    }
+    .media--ecom .laptop {
+      position: absolute; left: 18%; right: 18%; top: 26%; bottom: 0;
+      border: 6px solid #2a2e3c; border-bottom: 0; border-radius: 12px 12px 0 0;
+      background: linear-gradient(180deg, #181c28, #0c0e15);
+    }
+    .media--saas {
+      background:
+        linear-gradient(to right, transparent 0 9%, rgba(67,70,84,.25) 9% 9.2%, transparent 9.2%),
+        linear-gradient(0deg, rgba(180,197,255,.14) 0 1px, transparent 1px) 0 60px / 100% 40px,
+        linear-gradient(135deg, #171a24, #0c0e15);
+    }
+    .media--saas .bars { position: absolute; left: 14%; right: 14%; bottom: 18%; height: 46%; display: flex; align-items: flex-end; gap: 10px; }
+    .media--saas .bars span { flex: 1; background: linear-gradient(to top, rgba(180,197,255,.7), rgba(139,92,246,.3)); border-radius: 6px 6px 0 0; }
+    .media--corp {
+      background:
+        linear-gradient(90deg, transparent 0 30%, rgba(67,70,84,.35) 30% 30.2%, transparent 30.2%),
+        radial-gradient(circle at 80% 20%, rgba(180,197,255,.18), transparent 50%),
+        var(--card);
+    }
+    .media--corp .block { position: absolute; left: 32%; right: 12%; top: 18%; bottom: 18%; border: 1px solid rgba(67,70,84,.6); border-radius: 14px; background: linear-gradient(160deg, rgba(226,226,236,.1), transparent 60%); }
+    .media--mobile {
+      background: radial-gradient(circle at 50% 30%, rgba(139,92,246,.22), transparent 60%), var(--card);
+    }
+    .media--mobile .phone {
+      position: absolute; top: 22px; width: 96px; height: 200px; border-radius: 22px; border: 1px solid rgba(226,226,236,.25);
+      background: linear-gradient(170deg, #252a39, #0c0e15);
+      box-shadow: 0 18px 40px rgba(0,0,0,.5);
+    }
+    .media--mobile .phone:first-child { left: calc(50% - 110px); transform: rotate(-6deg); }
+    .media--mobile .phone:last-child { left: calc(50% + 14px); transform: rotate(5deg); }
+
+    /* ==========================================================
+       9. ABOUT
+       ========================================================== */
+    .about {
+      position: relative; margin: 0 var(--gutter); padding: 49px;
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center;
+    }
+    .about__visual {
+      grid-column: 1 / span 5; height: 448px; background: var(--card);
+      border: 1px solid rgba(67,70,84,.5); border-radius: var(--radius-lg); overflow: hidden; position: relative;
+    }
+    .about__visual .torus {
+      position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: conic-gradient(from 210deg, #e2e2ec, #3a4052, #b4c5ff, #161a26, #e2e2ec);
+      -webkit-mask: radial-gradient(circle, transparent 36%, #000 37%);
+              mask: radial-gradient(circle, transparent 36%, #000 37%);
+      box-shadow: 0 0 60px rgba(139,92,246,.35);
+      animation: spin 40s linear infinite;
+    }
+    .about__copy { grid-column: 6 / span 7; display: flex; flex-direction: column; gap: 32px; }
+    .about__head { display: flex; flex-direction: column; gap: 16px; }
+    .about__para { display: flex; flex-direction: column; }
+    .principles { border-top: 1px solid rgba(67,70,84,.6); padding-top: 25px; display: flex; flex-direction: column; gap: 16px; }
+    .principle { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: baseline; }
+    .principle__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .8px; color: var(--accent); }
+    .principle__title { font-family: var(--font-display); font-weight: 500; font-size: 18px; color: var(--text); line-height: 24px; }
+    .principle__text { font-size: 14px; line-height: 21px; color: var(--text-muted); grid-column: 2; margin-top: -10px; }
+
+    /* ==========================================================
+       10. PROCESS
+       ========================================================== */
+    .process { padding: 224px 0; }
+    .steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+    .steps::before {
+      content: ""; position: absolute; left: 24px; right: 24px; top: 24px; height: 1px;
+      background: linear-gradient(90deg, rgba(79,127,255,.7), var(--line) 50%, rgba(139,92,246,.7));
+    }
+    .step { display: flex; flex-direction: column; gap: 16px; position: relative; }
+    .step__badge {
+      width: 48px; height: 48px; border-radius: 50%; background: #1d1f27; border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: .8px; color: var(--accent);
+    }
+    .step--active .step__badge { border-color: var(--accent); }
+    .step h3 { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 28px; color: var(--text); }
+    .step p { font-size: 16px; line-height: 25px; color: var(--text-muted); }
+
+    /* ==========================================================
+       11. ENQUIRY FORM (multi-step)
+       ========================================================== */
+    .enquiry {
+      margin: 0 168px 112px; padding: 49px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: var(--radius-lg);
+      display: flex; flex-direction: column; gap: 32px;
+    }
+    .enquiry__head { display: flex; flex-direction: column; gap: 12px; }
+    .enquiry__head p { max-width: 672px; }
+    .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
+    .progress li { display: flex; flex-direction: column; gap: 8px; }
+    .progress__bar { height: 4px; border-radius: var(--radius-pill); background: var(--line); transition: background-color .3s; }
+    .progress__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; color: var(--text-subtle); transition: color .3s; }
+    .progress li.is-current .progress__bar, .progress li.is-done .progress__bar { background: var(--accent); }
+    .progress li.is-current .progress__label, .progress li.is-done .progress__label { color: var(--accent); }
+
+    .step-panel { display: none; flex-direction: column; gap: 24px; }
+    .step-panel.is-active { display: flex; animation: fadeIn .4s var(--ease); }
+    .step-panel__title { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 28px; color: var(--text); outline: none; }
+
+    .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .option { position: relative; cursor: pointer; display: block; }
+    .option input { position: absolute; opacity: 0; pointer-events: none; }
+    .option__card {
+      height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 21px; border-radius: var(--radius-md);
+      background: var(--surface-raised); border: 1px solid var(--line);
+      transition: border-color .25s var(--ease), background-color .25s, transform .25s var(--ease);
+    }
+    .option:hover .option__card { border-color: var(--text-subtle); }
+    .option input:checked + .option__card { border-color: var(--accent); background: rgba(180,197,255,.06); }
+    .option input:focus-visible + .option__card { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .option__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .option__name { font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 24px; color: var(--text); }
+    .option__icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .option__desc { font-size: 14px; line-height: 21px; color: var(--text-muted); }
+
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field--full { grid-column: 1 / -1; }
+    .field label { font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--text); }
+    .field label .req { color: var(--accent); margin-left: 2px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 14px 16px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--line); color: var(--text);
+      font-family: var(--font-body); font-size: 16px; line-height: 22px;
+      transition: border-color .2s, box-shadow .2s; appearance: none; -webkit-appearance: none;
+    }
+    .field select {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23b4c5ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat; background-position: right 16px center; padding-right: 44px;
+    }
+    .field select option { background: var(--card); color: var(--text); }
+    .field textarea { resize: vertical; min-height: 120px; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--text-subtle); }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(180,197,255,.18);
+    }
+    .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--danger); }
+    .field.has-error input:focus, .field.has-error select:focus, .field.has-error textarea:focus { box-shadow: 0 0 0 3px rgba(255,180,171,.18); }
+    .field__error { min-height: 0; font-size: 13px; line-height: 18px; color: var(--danger); display: none; }
+    .field.has-error .field__error { display: block; }
+    .field__hint { font-size: 13px; color: var(--text-subtle); }
+
+    .panel-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 8px; }
+    .panel-actions__right { display: flex; gap: 12px; margin-left: auto; flex-wrap: wrap; }
+
+    .honeypot { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+    .notice {
+      display: none; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 12px;
+      font-size: 14px; line-height: 21px; border: 1px solid;
+    }
+    .notice.is-visible { display: flex; animation: fadeIn .3s var(--ease); }
+    .notice--error { color: var(--danger); border-color: rgba(255,180,171,.4); background: rgba(147,0,10,.12); }
+    .notice--warn { color: #ffe2a8; border-color: rgba(255,226,168,.35); background: rgba(255,226,168,.06); }
+    .notice--success { color: var(--success); border-color: rgba(166,227,192,.4); background: rgba(166,227,192,.07); }
+    .notice svg { flex-shrink: 0; margin-top: 2px; }
+
+    .spinner {
+      width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(0,42,120,.25);
+      border-top-color: var(--on-accent); animation: spin .8s linear infinite; display: none;
+    }
+    .btn.is-loading .spinner { display: inline-block; }
+    .btn.is-loading .btn__label { opacity: .85; }
+
+    .success { display: none; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 0; }
+    .success.is-visible { display: flex; animation: fadeIn .5s var(--ease); }
+    .success__icon {
+      width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: rgba(166,227,192,.12); color: var(--success); border: 1px solid rgba(166,227,192,.4);
+    }
+    .success__ref { font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px; color: var(--accent); }
+
+    /* ==========================================================
+       12. FINAL CTA & FOOTER
+       ========================================================== */
+    .final {
+      position: relative; overflow: hidden; border-top: 1px solid var(--line-soft);
+      padding: 113px 0 112px; text-align: center;
+    }
+    .final::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none;
+      background: radial-gradient(ellipse 50% 40% at 50% 50%, rgba(79,127,255,.16), rgba(139,92,246,.1) 45%, transparent 75%);
+    }
+    .final__inner { position: relative; max-width: 896px; margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .final__title { font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 62px; letter-spacing: -1.5px; color: var(--text); }
+    .final__cta { padding-top: 8px; }
+
+    .footer { background: #0c0e15; border-top: 1px solid var(--line); }
+    .footer__top {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px;
+      padding: 56px var(--gutter) 49px; border-bottom: 1px solid var(--line-soft);
+      max-width: var(--container); margin: 0 auto;
+    }
+    .footer__brand { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 16px; }
+    .footer__brand p { max-width: 384px; }
+    .footer__col { display: flex; flex-direction: column; gap: 12px; }
+    .footer__col--nav { grid-column: 6 / span 3; }
+    .footer__col--contact { grid-column: 9 / span 4; }
+    .footer__col h4 { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-subtle); margin: 0 0 4px; }
+    .footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .footer__col a { font-size: 16px; line-height: 25px; color: var(--text-muted); transition: color .2s; }
+    .footer__col a:hover { color: var(--accent); }
+    .footer__bottom {
+      max-width: var(--container); margin: 0 auto; padding: 32px var(--gutter) 40px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer__bottom span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; color: var(--text-subtle); }
+
+    /* ==========================================================
+       13. MOTION
+       ========================================================== */
+    @keyframes float { 0%,100% { transform: translate(-50%,-50%) translateY(0); } 50% { transform: translate(-50%,-50%) translateY(-10px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .reveal-on-load { animation: fadeIn .8s var(--ease) both; }
+    .reveal-on-load--delay { animation-delay: .15s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+      .sculpture__orb, .about__visual .torus { animation: none !important; }
+    }
+
+    /* ==========================================================
+       14. RESPONSIVE
+       ========================================================== */
+    @media (max-width: 1200px) {
+      .enquiry { margin: 0 var(--gutter) 112px; }
+    }
+    @media (max-width: 1024px) {
+      :root { --gutter: 32px; }
+      .nav__links, .nav__cta { display: none; }
+      .nav__toggle { display: inline-flex; }
+      .hero__title { font-size: 60px; line-height: 66px; letter-spacing: -1.8px; }
+      .hero__copy { grid-column: 1 / -1; }
+      .hero__visual { grid-column: 1 / -1; order: 2; }
+      .hero__copy { order: 1; }
+      .hero__visual .sculpture { max-width: 420px; margin: 0 auto; }
+      .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .services__grid .card:last-child { grid-column: 1 / -1; }
+      .h2 { font-size: 46px; line-height: 52px; letter-spacing: -1.2px; }
+      .final__title { font-size: 46px; line-height: 52px; }
+      .about { margin: 0 var(--gutter); padding: 32px; grid-template-columns: 1fr; gap: 32px; }
+      .about__visual, .about__copy { grid-column: 1 / -1; }
+      .about__visual { height: 340px; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+      .steps::before { display: none; }
+      .enquiry { padding: 32px; }
+      .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .work__grid { grid-template-columns: 1fr; }
+      .process { padding: 160px 0; }
+      .work { padding-bottom: 160px; }
+    }
+    @media (max-width: 720px) {
+      :root { --gutter: 20px; }
+      html { scroll-padding-top: 80px; }
+      .section { padding: 80px 0; }
+      .hero { padding-top: 104px; min-height: auto; }
+      .hero__title { font-size: 44px; line-height: 50px; letter-spacing: -1.2px; }
+      .lead, .body-copy { font-size: 16px; line-height: 25px; }
+      .hero__lead { white-space: normal; }
+      .hero__ctas .btn { flex: 1 1 100%; }
+      .hero__bar { padding-top: 24px; }
+      .hero__bar-left { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .hero__scroll { display: none; }
+      .h2 { font-size: 36px; line-height: 42px; letter-spacing: -1px; }
+      .h2--sm { font-size: 30px; line-height: 36px; }
+      .final__title { font-size: 34px; line-height: 40px; letter-spacing: -1px; }
+      .section__head { flex-direction: column; align-items: flex-start; }
+      .services__grid { grid-template-columns: 1fr; }
+      .services__grid .card:last-child { grid-column: auto; }
+      .card { padding: 20px; }
+      .work { padding-bottom: 120px; }
+      .work__grid { gap: 24px; }
+      .about { padding: 24px; }
+      .about__visual { height: 260px; }
+      .principle { grid-template-columns: 1fr; gap: 4px; }
+      .principle__text { grid-column: 1; margin-top: 0; }
+      .process { padding: 120px 0; }
+      .steps { grid-template-columns: 1fr; }
+      .enquiry { margin: 0 var(--gutter) 80px; padding: 24px; }
+      .options { grid-template-columns: 1fr; }
+      .fields { grid-template-columns: 1fr; }
+      .progress__label { font-size: 10px; }
+      .panel-actions { flex-direction: column-reverse; align-items: stretch; }
+      .panel-actions__right { margin-left: 0; }
+      .panel-actions .btn { width: 100%; }
+      .final { padding: 88px 0; }
+      .footer__top { grid-template-columns: 1fr; padding: 40px var(--gutter); }
+      .footer__brand, .footer__col--nav, .footer__col--contact { grid-column: auto; }
+      .footer__bottom { flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .hero__title { font-size: 38px; line-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION — "Header - 1. Floating Navigation Bar"
+       ============================================================ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="STUDIO EA home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="#b4c5ff" stroke-width="1.5"/>
+          <path d="M9 22V10h8M9 16h6" stroke="#b4c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19 22l4-12 4 12M21 18h4" stroke="#d0bcff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__name">STUDIO EA</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#top" class="nav__link is-active" data-nav>Home</a>
+        <a href="#services" class="nav__link" data-nav>Services</a>
+        <a href="#work" class="nav__link" data-nav>Our Work</a>
+        <a href="#about" class="nav__link" data-nav>About</a>
+      </nav>
+
+      <a href="#start" class="btn btn--nav nav__cta">Let's Talk ↗</a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile">
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="nav__mobile" id="navMobile" aria-label="Mobile">
+      <a href="#top">Home</a>
+      <a href="#services">Services</a>
+      <a href="#work">Our Work</a>
+      <a href="#about">About</a>
+      <a href="#start">Let's Talk ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================================================
+         1. HERO — "2. Hero Section"
+         ============================================================ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="hero__copy-inner reveal-on-load">
+            <p class="eyebrow">We build digital experiences that move you.</p>
+            <h1 class="hero__title" id="heroTitle">WE BUILD <em>DIGITAL</em><br>EXPERIENCES.</h1>
+            <p class="lead hero__lead">Websites, applications, and digital products engineered for the next generation of businesses.</p>
+          </div>
+          <div class="hero__ctas reveal-on-load reveal-on-load--delay">
+            <a href="#start" class="btn btn--primary">Start a Project ↗</a>
+            <a href="#work" class="btn btn--outline">Explore Our Work ↓</a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal-on-load reveal-on-load--delay" aria-hidden="true">
+          <div class="sculpture" role="img" aria-label="Abstract chrome and glass sculpture placeholder">
+            <div class="sculpture__orb"></div>
+            <div class="sculpture__fade"></div>
+            <div class="sculpture__overlay">
+              <span class="mono">Interactive 3D Core</span>
+              <span class="mono">STUDIO EA // 01</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero__bar">
+          <div class="hero__bar-left">
+            <span class="mono">Independent digital studio</span>
+            <span class="mono">Design · Development · Digital products</span>
+          </div>
+          <a href="#services" class="hero__scroll mono" aria-label="Scroll to explore">
+            Scroll to explore
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v10M4 9l4 4 4-4" stroke="#b4c5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. SERVICES — "3. Services Section"
+         ============================================================ -->
+    <section class="section" id="services" aria-labelledby="servicesTitle">
+      <div class="container section__stack">
+        <div class="section__head">
+          <div class="section__intro">
+            <p class="eyebrow">Capabilities</p>
+            <h2 class="h2" id="servicesTitle">Digital Solutions.<br>Built With Purpose.</h2>
+          </div>
+          <div class="section__aside">
+            <p class="lead">We turn ambitious ideas into functional, beautiful, and scalable digital experiences.</p>
+          </div>
+        </div>
+
+        <div class="services__grid">
+          <!-- Card 01 -->
+          <article class="card">
+            <div class="card__header">
+              <span class="eyebrow" style="font-size:12px">01</span>
+              <svg class="card__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="card__visual visual--web" aria-hidden="true"><div class="plane"></div></div>
+            <h3 class="h3 card__title">Website Development</h3>
+            <p class="body-copy card__text">Modern, responsive websites designed to elevate your brand, engage your audience, and turn visitors into customers.</p>
+            <ul class="tags">
+              <li>Business Websites</li>
+              <li>Portfolio Websites</li>
+              <li>Landing Pages</li>
+              <li>E-commerce Websites</li>
+            </ul>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="card">
+            <div class="card__header">
+              <span class="eyebrow" style="font-size:12px">02</span>
+              <svg class="card__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="card__visual visual--app" aria-hidden="true"><div class="cube-b"></div><div class="cube"></div></div>
+            <h3 class="h3 card__title">Web Applications</h3>
+            <p class="body-copy card__text">Powerful web applications built to simplify workflows, solve real problems, and scale with your business.</p>
+            <ul class="tags">
+              <li>SaaS Platforms</li>
+              <li>Admin Dashboards</li>
+              <li>Business Applications</li>
+              <li>Custom Web Systems</li>
+            </ul>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="card">
+            <div class="card__header">
+              <span class="eyebrow" style="font-size:12px">03</span>
+              <svg class="card__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card__visual visual--mobile" aria-hidden="true"><div class="monolith"></div></div>
+            <h3 class="h3 card__title">Mobile Applications</h3>
+            <p class="body-copy card__text">Intuitive mobile experiences designed to connect your business with customers wherever they are.</p>
+            <ul class="tags">
+              <li>Android Applications</li>
+              <li>iOS Applications</li>
+              <li>Cross-platform Apps</li>
+              <li>Mobile UI/UX</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. FEATURED WORK — "4. Featured Work Section"
+         ============================================================ -->
+    <section class="section work" id="work" aria-labelledby="workTitle">
+      <div class="container section__stack">
+        <div class="section__head">
+          <div class="section__intro">
+            <p class="eyebrow eyebrow--violet">Portfolio</p>
+            <h2 class="h2" id="workTitle">Selected Work.</h2>
+          </div>
+          <div class="section__aside">
+            <p class="lead">A collection of digital experiences designed and developed with intention.</p>
+          </div>
+        </div>
+
+        <div class="work__grid">
+          <article class="project">
+            <div>
+              <div class="project__media media--ecom" aria-hidden="true"><div class="laptop"></div></div>
+              <div class="project__body">
+                <p class="eyebrow eyebrow--violet">E-commerce · Web Experience</p>
+                <h3 class="h3">E-commerce Experience</h3>
+                <p class="body-copy">A bespoke headless commerce storefront engineered for instant page transitions, rich product storytelling, and seamless checkout conversion.</p>
+              </div>
+            </div>
+            <div class="project__footer"><a href="#start">View Project ↗</a></div>
+          </article>
+
+          <article class="project">
+            <div>
+              <div class="project__media media--saas" aria-hidden="true"><div class="bars"><span style="height:35%"></span><span style="height:62%"></span><span style="height:48%"></span><span style="height:80%"></span><span style="height:58%"></span></div></div>
+              <div class="project__body">
+                <p class="eyebrow eyebrow--violet">Web Application · SaaS</p>
+                <h3 class="h3">SaaS Dashboard</h3>
+                <p class="body-copy">Real-time operational analytics and multi-tenant workflow platform designed for clarity, speed, and complex data visualization.</p>
+              </div>
+            </div>
+            <div class="project__footer"><a href="#start">View Project ↗</a></div>
+          </article>
+
+          <article class="project">
+            <div>
+              <div class="project__media media--corp" aria-hidden="true"><div class="block"></div></div>
+              <div class="project__body">
+                <p class="eyebrow eyebrow--violet">Brand &amp; Corporate · Website</p>
+                <h3 class="h3">Business Website</h3>
+                <p class="body-copy">An editorial corporate flagship featuring refined motion choreography, clear service architecture, and high-trust lead generation.</p>
+              </div>
+            </div>
+            <div class="project__footer"><a href="#start">View Project ↗</a></div>
+          </article>
+
+          <article class="project">
+            <div>
+              <div class="project__media media--mobile" aria-hidden="true"><div class="phone"></div><div class="phone"></div></div>
+              <div class="project__body">
+                <p class="eyebrow eyebrow--violet">iOS &amp; Android · Mobile App</p>
+                <h3 class="h3">Mobile Application</h3>
+                <p class="body-copy">Cross-platform mobile product crafted with native-feeling gestures, biometric security, and an intuitive dark-mode interface.</p>
+              </div>
+            </div>
+            <div class="project__footer"><a href="#start">View Project ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. ABOUT — "5. About Section"
+         ============================================================ -->
+    <section class="section" style="padding-top:0" id="about" aria-labelledby="aboutTitle">
+      <div class="about">
+        <div class="about__visual" aria-hidden="true"><div class="torus"></div></div>
+        <div class="about__copy">
+          <div class="about__head">
+            <p class="eyebrow">About Studio EA</p>
+            <h2 class="h2--sm h2" id="aboutTitle" style="font-size:40px;line-height:46px;letter-spacing:-1px;font-weight:600">Small Studio. Big<br>Digital Thinking.</h2>
+          </div>
+          <div class="about__para">
+            <p class="lead" style="font-size:18px">STUDIO EA is an independent digital studio focused on creating meaningful digital experiences. We combine thoughtful design, modern technology, and clean development to help businesses transform their ideas into reality.</p>
+          </div>
+          <div class="principles">
+            <div class="principle">
+              <span class="principle__label">01 —</span>
+              <span class="principle__title">Design With Intention</span>
+              <p class="principle__text">Every pixel, interaction, and hierarchy choice serves a clear user purpose.</p>
+            </div>
+            <div class="principle">
+              <span class="principle__label">02 —</span>
+              <span class="principle__title">Build With Precision</span>
+              <p class="principle__text">Clean, maintainable architecture engineered for speed and reliability.</p>
+            </div>
+            <div class="principle">
+              <span class="principle__label">03 —</span>
+              <span class="principle__title">Create For Growth</span>
+              <p class="principle__text">Scalable digital products built to evolve alongside your business.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. PROCESS — "6. Process Section"
+         ============================================================ -->
+    <section class="process" aria-labelledby="processTitle">
+      <div class="container section__stack">
+        <div class="section__intro">
+          <p class="eyebrow">How we work</p>
+          <h2 class="h2" id="processTitle">From Idea To Impact.</h2>
+        </div>
+        <ol class="steps" style="list-style:none;margin:0;padding:0">
+          <li class="step">
+            <span class="step__badge">01</span>
+            <h3>Discover</h3>
+            <p>We understand your business, goals, audience, and vision.</p>
+          </li>
+          <li class="step">
+            <span class="step__badge">02</span>
+            <h3>Design</h3>
+            <p>We shape your idea into a thoughtful and intuitive digital experience.</p>
+          </li>
+          <li class="step">
+            <span class="step__badge">03</span>
+            <h3>Develop</h3>
+            <p>We build a fast, responsive, and scalable digital product.</p>
+          </li>
+          <li class="step">
+            <span class="step__badge">04</span>
+            <h3>Launch</h3>
+            <p>We test, refine, and launch your product with confidence.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. PROJECT ENQUIRY — "7. Project Enquiry Section (Multi-Step)"
+         ============================================================ -->
+    <section class="enquiry-wrap" id="start" aria-labelledby="enquiryTitle">
+      <div class="enquiry" id="enquiry">
+
+        <div class="enquiry__head">
+          <p class="eyebrow">Start a conversation</p>
+          <h2 class="h2--sm h2" id="enquiryTitle" style="font-size:40px;line-height:46px;letter-spacing:-1px;font-weight:600">Have an Idea? Let's Build It.</h2>
+          <p class="lead" style="font-size:16px;line-height:25px">Tell us a little about your project. We'll get back to you to discuss how we can bring it to life.</p>
+        </div>
+
+        <!-- Step progress -->
+        <ol class="progress" id="progress" aria-label="Enquiry progress">
+          <li class="is-current" data-step-indicator="1">
+            <div class="progress__bar"></div>
+            <span class="progress__label">01 · Service</span>
+          </li>
+          <li data-step-indicator="2">
+            <div class="progress__bar"></div>
+            <span class="progress__label">02 · Scope</span>
+          </li>
+          <li data-step-indicator="3">
+            <div class="progress__bar"></div>
+            <span class="progress__label">03 · Details</span>
+          </li>
+        </ol>
+
+        <!-- Connection status banner (shown when API_URL is not configured or unreachable) -->
+        <div class="notice notice--warn" id="configNotice" role="status">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5M12 16.5v.5M10.3 3.9L2.4 17.5A2 2 0 004.1 20.5h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span id="configNoticeText"></span>
+        </div>
+
+        <form id="enquiryForm" novalidate>
+          <!-- Honeypot: hidden from people, filled by bots -->
+          <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <!-- STEP 1: What do you want to build? (from Figma) -->
+          <section class="step-panel is-active" data-step="1" aria-labelledby="step1Title">
+            <h3 class="step-panel__title" id="step1Title" tabindex="-1">Step 1 — What do you want to build?</h3>
+            <div class="options" role="radiogroup" aria-labelledby="step1Title" id="serviceOptions">
+              <label class="option">
+                <input type="radio" name="service" value="Website">
+                <span class="option__card">
+                  <span class="option__top">
+                    <span class="option__name">Website</span>
+                    <svg class="option__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                  <span class="option__desc">Business, portfolio, or landing page.</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="service" value="Web Application">
+                <span class="option__card">
+                  <span class="option__top">
+                    <span class="option__name">Web Application</span>
+                    <svg class="option__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                  <span class="option__desc">SaaS platform, dashboard, or portal.</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="service" value="Mobile Application">
+                <span class="option__card">
+                  <span class="option__top">
+                    <span class="option__name">Mobile Application</span>
+                    <svg class="option__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="option__desc">iOS, Android, or cross-platform app.</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="service" value="UI/UX Design">
+                <span class="option__card">
+                  <span class="option__top">
+                    <span class="option__name">UI/UX Design</span>
+                    <svg class="option__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l4-1 10.5-10.5a2.1 2.1 0 00-3-3L5 16l-1 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="option__desc">Product interface &amp; design system.</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="service" value="Other">
+                <span class="option__card">
+                  <span class="option__top">
+                    <span class="option__name">Other</span>
+                    <svg class="option__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="option__desc">Custom digital product or consultation.</span>
+                </span>
+              </label>
+            </div>
+            <p class="field__error" id="serviceError" style="display:none;color:var(--danger);font-size:13px"></p>
+            <div class="panel-actions">
+              <span class="field__hint">Required</span>
+              <div class="panel-actions__right">
+                <button type="button" class="btn btn--primary" data-next="1">
+                  Continue to Scope
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2: Scope (assumed fields — not shown in the Figma frame) -->
+          <section class="step-panel" data-step="2" aria-labelledby="step2Title">
+            <h3 class="step-panel__title" id="step2Title" tabindex="-1">Step 2 — Scope and budget</h3>
+            <div class="fields">
+              <div class="field" data-field-wrap="budget">
+                <label for="budget">Budget range <span class="req">*</span></label>
+                <select id="budget" name="budget" data-required="Please choose a budget range.">
+                  <option value="">Select a range</option>
+                  <option>Under $5k</option>
+                  <option>$5k-$15k</option>
+                  <option>$15k-$40k</option>
+                  <option>$40k+</option>
+                  <option>Not sure yet</option>
+                </select>
+                <span class="field__error" id="budgetError"></span>
+              </div>
+              <div class="field" data-field-wrap="timeline">
+                <label for="timeline">Ideal timeline <span class="req">*</span></label>
+                <select id="timeline" name="timeline" data-required="Please choose a timeline.">
+                  <option value="">Select a timeline</option>
+                  <option>ASAP</option>
+                  <option>1-3 months</option>
+                  <option>3-6 months</option>
+                  <option>Flexible</option>
+                </select>
+                <span class="field__error" id="timelineError"></span>
+              </div>
+            </div>
+            <div class="panel-actions">
+              <button type="button" class="btn btn--ghost" data-back="2">← Back</button>
+              <div class="panel-actions__right">
+                <button type="button" class="btn btn--primary" data-next="2">
+                  Continue to Details
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 3: Details -->
+          <section class="step-panel" data-step="3" aria-labelledby="step3Title">
+            <h3 class="step-panel__title" id="step3Title" tabindex="-1">Step 3 — Tell us about you</h3>
+            <div class="fields">
+              <div class="field" data-field-wrap="name">
+                <label for="name">Full name <span class="req">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" maxlength="100">
+                <span class="field__error" id="nameError"></span>
+              </div>
+              <div class="field" data-field-wrap="email">
+                <label for="email">Email <span class="req">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" maxlength="150">
+                <span class="field__error" id="emailError"></span>
+              </div>
+              <div class="field">
+                <label for="company">Company <span class="field__hint">(optional)</span></label>
+                <input id="company" name="company" type="text" autocomplete="organization" placeholder="Your company" maxlength="120">
+              </div>
+              <div class="field field--full" data-field-wrap="summary">
+                <label for="summary">Project summary <span class="req">*</span></label>
+                <textarea id="summary" name="summary" rows="5" placeholder="What do you want to build, who is it for, and what should it achieve?" maxlength="3000"></textarea>
+                <span class="field__hint" id="summaryCount">0 / 3000</span>
+                <span class="field__error" id="summaryError"></span>
+              </div>
+            </div>
+
+            <div class="notice notice--error" id="formError" role="alert">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v5M12 16v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span id="formErrorText"></span>
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" class="btn btn--ghost" data-back="3">← Back</button>
+              <div class="panel-actions__right">
+                <button type="submit" class="btn btn--primary" id="submitBtn">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span class="btn__label">Send Enquiry</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SUCCESS -->
+          <div class="success" id="successPanel" role="status" aria-live="polite">
+            <div class="success__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="h3">Thanks, we've got your enquiry.</h3>
+            <p class="body-copy">We'll get back to you within two business days to discuss your project.</p>
+            <p class="success__ref" id="successRef"></p>
+            <button type="button" class="btn btn--outline" id="resetForm">Send another enquiry</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. FINAL CTA — "Section - 8. Final CTA"
+         ============================================================ -->
+    <section class="final" aria-labelledby="finalTitle">
+      <div class="final__inner">
+        <p class="eyebrow eyebrow--violet">STUDIO EA</p>
+        <h2 class="final__title" id="finalTitle">Your Next Big Idea Starts Here.</h2>
+        <p class="lead">Let's create something extraordinary together.</p>
+        <div class="final__cta">
+          <a href="#start" class="btn btn--primary">Let's Work Together ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER — "9. Minimal Premium Footer"
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#top" class="brand" aria-label="STUDIO EA home">
+          <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="width:28px;height:28px">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="#b4c5ff" stroke-width="1.5"/>
+            <path d="M9 22V10h8M9 16h6" stroke="#b4c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 22l4-12 4 12M21 18h4" stroke="#d0bcff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand__name" style="font-size:18px">STUDIO EA</span>
+        </a>
+        <p class="body-copy">Independent digital studio creating websites, applications, and meaningful digital experiences.</p>
+      </div>
+
+      <div class="footer__col footer__col--nav">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#start">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__col--contact">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@studioea.com" style="color:var(--text)">hello@studioea.com</a></li>
+          <li><a href="#" aria-label="Instagram (placeholder link)">Instagram</a></li>
+          <li><a href="#" aria-label="LinkedIn (placeholder link)">LinkedIn</a></li>
+          <li><a href="#" aria-label="GitHub (placeholder link)">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 STUDIO EA. Crafted with intention.</span>
+      <span>WE BUILD DIGITAL EXPERIENCES THAT MOVE YOU.</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================
+       CONFIGURATION
+       Replace with your deployed Google Apps Script Web App URL
+       (must end in /exec). See the setup guide.
+       ========================================================== */
+    const API_URL = "https://script.google.com/macros/s/AKfycbwfnypQwqgEggZVaUPWUFB4VEOzNzCEdMr53rl2NBDPahWMJChM-I6NeJNerSWaHZbW/exec";
+
+    const REQUEST_TIMEOUT_MS = 20000;
+    const SUMMARY_MIN = 20;
+    const SUMMARY_MAX = 3000;
+
+    /* ==========================================================
+       HELPERS
+       ========================================================== */
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    const isApiConfigured = () =>
+      typeof API_URL === "string" &&
+      API_URL.startsWith("https://script.google.com/") &&
+      API_URL.endsWith("/exec");
+
+    /* ==========================================================
+       NAVIGATION: scrolled state, mobile menu, active link
+       ========================================================== */
+    const nav = $("#nav");
+    const navToggle = $("#navToggle");
+    const navMobile = $("#navMobile");
+
+    const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    navToggle.addEventListener("click", () => {
+      const open = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!open));
+      navToggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+      navMobile.classList.toggle("is-open", !open);
+    });
+    $$("#navMobile a").forEach((a) =>
+      a.addEventListener("click", () => {
+        navToggle.setAttribute("aria-expanded", "false");
+        navMobile.classList.remove("is-open");
+      })
+    );
+
+    // Highlight the nav link for the section in view
+    const navLinks = $$("[data-nav]");
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          navLinks.forEach((link) =>
+            link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`)
+          );
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    ["services", "work", "about"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+
+    /* ==========================================================
+       ENQUIRY FORM: multi-step, validation, API submission
+       ========================================================== */
+    const form = $("#enquiryForm");
+    const panels = $$(".step-panel", form);
+    const indicators = $$("[data-step-indicator]");
+    const submitBtn = $("#submitBtn");
+    const successPanel = $("#successPanel");
+    const formError = $("#formError");
+    const formErrorText = $("#formErrorText");
+    let currentStep = 1;
+
+    // Show a configuration warning if the API URL hasn't been set
+    if (!isApiConfigured()) {
+      const notice = $("#configNotice");
+      $("#configNoticeText").textContent =
+        "The enquiry form isn't connected to a backend yet. Set API_URL in index.html to your Apps Script Web App URL.";
+      notice.classList.add("is-visible");
+    }
+
+    const showFormError = (msg) => {
+      formErrorText.textContent = msg;
+      formError.classList.add("is-visible");
+    };
+    const clearFormError = () => {
+      formError.classList.remove("is-visible");
+      formErrorText.textContent = "";
+    };
+
+    /* ---------- Step navigation ---------- */
+    function goToStep(step) {
+      currentStep = step;
+      panels.forEach((panel) => {
+        const active = Number(panel.dataset.step) === step;
+        panel.classList.toggle("is-active", active);
+      });
+      indicators.forEach((li) => {
+        const n = Number(li.dataset.stepIndicator);
+        li.classList.toggle("is-current", n === step);
+        li.classList.toggle("is-done", n < step);
+      });
+      clearFormError();
+      const heading = $(`.step-panel[data-step="${step}"] .step-panel__title`, form);
+      if (heading) heading.focus({ preventScroll: false });
+      const enquiry = $("#enquiry");
+      if (enquiry && window.innerWidth < 1024) enquiry.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* ---------- Validation ---------- */
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function setFieldError(fieldEl, message) {
+      if (!fieldEl) return;
+      const errorEl = fieldEl.querySelector(".field__error");
+      const input = fieldEl.querySelector("input, select, textarea");
+      if (message) {
+        fieldEl.classList.add("has-error");
+        if (errorEl) errorEl.textContent = message;
+        if (input) input.setAttribute("aria-invalid", "true");
+      } else {
+        fieldEl.classList.remove("has-error");
+        if (errorEl) errorEl.textContent = "";
+        if (input) input.removeAttribute("aria-invalid");
+      }
+    }
+
+    function validateStep1() {
+      const selected = form.querySelector('input[name="service"]:checked');
+      const error = $("#serviceError");
+      if (!selected) {
+        error.textContent = "Please choose what you want to build.";
+        error.style.display = "block";
+        showFormError("Choose one option to continue.");
+        return false;
+      }
+      error.textContent = "";
+      error.style.display = "none";
+      return true;
+    }
+
+    function validateStep2() {
+      let ok = true;
+      ["budget", "timeline"].forEach((id) => {
+        const input = $(`#${id}`);
+        const wrap = input.closest(".field");
+        const valid = input.value.trim() !== "";
+        setFieldError(wrap, valid ? "" : input.dataset.required);
+        if (!valid && ok) input.focus();
+        ok = ok && valid;
+      });
+      if (!ok) showFormError("Please complete the highlighted fields.");
+      return ok;
+    }
+
+    function validateStep3() {
+      const name = $("#name");
+      const email = $("#email");
+      const summary = $("#summary");
+      let firstInvalid = null;
+
+      const checks = [
+        { input: name, valid: name.value.trim().length >= 2, msg: "Please enter your name (at least 2 characters)." },
+        { input: email, valid: emailRegex.test(email.value.trim()), msg: "Enter a valid email address, like name@company.com." },
+        { input: summary, valid: summary.value.trim().length >= SUMMARY_MIN, msg: `Describe your project in at least ${SUMMARY_MIN} characters.` },
+      ];
+
+      checks.forEach(({ input, valid, msg }) => {
+        setFieldError(input.closest(".field"), valid ? "" : msg);
+        if (!valid && !firstInvalid) firstInvalid = input;
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        showFormError("Please complete the highlighted fields.");
+        return false;
+      }
+      return true;
+    }
+
+    // Live feedback: clear errors as people type, and count the summary
+    ["budget", "timeline"].forEach((id) => {
+      $(`#${id}`).addEventListener("change", (e) => {
+        if (e.target.value) setFieldError(e.target.closest(".field"), "");
+      });
+    });
+    ["name", "email", "summary"].forEach((id) => {
+      $(`#${id}`).addEventListener("input", (e) => {
+        if (e.target.closest(".field").classList.contains("has-error")) {
+          setFieldError(e.target.closest(".field"), "");
+        }
+      });
+    });
+    const summaryEl = $("#summary");
+    const summaryCount = $("#summaryCount");
+    summaryEl.addEventListener("input", () => {
+      summaryCount.textContent = `${summaryEl.value.length} / ${SUMMARY_MAX}`;
+    });
+    form.querySelectorAll('input[name="service"]').forEach((r) =>
+      r.addEventListener("change", () => {
+        $("#serviceError").style.display = "none";
+        clearFormError();
+      })
+    );
+
+    /* ---------- Button wiring ---------- */
+    form.addEventListener("click", (e) => {
+      const next = e.target.closest("[data-next]");
+      const back = e.target.closest("[data-back]");
+      if (next) {
+        const step = Number(next.dataset.next);
+        clearFormError();
+        const valid = step === 1 ? validateStep1() : validateStep2();
+        if (valid) goToStep(step + 1);
+      }
+      if (back) {
+        goToStep(Number(back.dataset.back) - 1);
+      }
+    });
+
+    /* ---------- API submission ---------- */
+    function setSubmitting(isSubmitting) {
+      submitBtn.disabled = isSubmitting;
+      submitBtn.classList.toggle("is-loading", isSubmitting);
+      submitBtn.querySelector(".btn__label").textContent = isSubmitting ? "Sending…" : "Send Enquiry";
+    }
+
+    async function postEnquiry(payload) {
+      if (!isApiConfigured()) {
+        throw new Error("The form isn't connected yet. Please email hello@studioea.com instead.");
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+      try {
+        // text/plain avoids a CORS preflight, which Apps Script cannot answer.
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+
+        let data;
+        try {
+          data = await res.json();
+        } catch {
+          throw new Error("The server sent an unexpected response. Check the Web App deployment access settings.");
+        }
+        if (!data.ok) {
+          throw new Error(data.message || "Something went wrong. Please try again.");
+        }
+        return data;
+      } catch (err) {
+        if (err.name === "AbortError") {
+          throw new Error("The request took too long. Please check your connection and try again.");
+        }
+        if (err instanceof TypeError) {
+          throw new Error("Couldn't reach the server. Check your connection and try again.");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateStep3()) return;
+
+      const data = new FormData(form);
+      const payload = {
+        action: "enquiry",
+        service: data.get("service"),
+        budget: data.get("budget"),
+        timeline: data.get("timeline"),
+        name: (data.get("name") || "").trim(),
+        email: (data.get("email") || "").trim(),
+        company: (data.get("company") || "").trim(),
+        summary: (data.get("summary") || "").trim(),
+        website: data.get("website") || "", // honeypot
+        sourcePage: window.location.href,
+        submittedAt: new Date().toISOString(),
+      };
+
+      clearFormError();
+      setSubmitting(true);
+      try {
+        const result = await postEnquiry(payload);
+        panels.forEach((p) => p.classList.remove("is-active"));
+        indicators.forEach((li) => { li.classList.remove("is-current"); li.classList.add("is-done"); });
+        successPanel.classList.add("is-visible");
+        $("#successRef").textContent = result.reference ? `Reference: ${result.reference}` : "";
+        form.reset();
+        summaryCount.textContent = `0 / ${SUMMARY_MAX}`;
+      } catch (err) {
+        showFormError(err.message);
+      } finally {
+        setSubmitting(false);
+      }
+    });
+
+    $("#resetForm").addEventListener("click", () => {
+      successPanel.classList.remove("is-visible");
+      goToStep(1);
+    });
+
+    // Smooth scroll for in-page anchors that jump to the form
+    $$('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href").slice(1);
+        const target = id && document.getElementById(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          history.replaceState(null, "", `#${id}`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
